@@ -1,6 +1,17 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
+  "pipeline": {
+    "dev": {
+      "cache": false
+    },
+
+    "build": {
+      "dependsOn": ["^build"],
+
+      "outputs": ["dist/**", ".next/**"]
+    }
+  },
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
